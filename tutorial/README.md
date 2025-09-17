@@ -689,3 +689,13 @@ Commands used:
 Results:
 - Total requests from legal organizations: 4626
 - Number of unique legal organization names: 360
+
+ 
+ 
+  - Command line skills could improve my efficiency as a journalist by helping me quickly gather information from in-depth datasets and interpret large amounts of data without relying on graphical interfaces. These tools would allow me to process, search, and analyze data files much faster than traditional methods, especially when working with multiple files or very large datasets that might crash spreadsheet programs.
+
+   - Stories or investigations with extensive statistics, government data, or document analysis would benefit most from these tools. This includes FOIA request processing, election data analysis, budget investigations, crime statistics reporting, and any story requiring the analysis of large CSV files, government databases, or document archives.
+
+   - The most challenging aspect was transferring my prior knowledge from RStudio to the command line environment in Codespace. For example, learning new ways to edit files, view data, and work with different file formats like Excel files without a familiar graphical interface. The syntax differences and remembering specific command options also required practice.
+
+   - This experience shows how data analysis tools can be directly applied to journalism, it shows the behind-the-scenes process of gathering and processing data to uncover newsworthy stories. It demonstrates that data journalism isn't just about creating visualizations, but also about efficiently extracting insights from raw data sources that could lead to important investigative pieces or breaking news stories.
