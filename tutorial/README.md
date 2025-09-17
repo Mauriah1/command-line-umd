@@ -226,24 +226,24 @@ What happens when there are multiple paths that match what you've typed so far? 
 ```
 ls tutorial/data/census-bureau-popest/20<tab>
 ```
-
+start here* 
 ### Try it yourself 
 
 Change directory to the `tutorial` directory.
 
 Using `ls` or a combination of `cd` and `ls`, explore the ICE detention statistics directory and answer these questions:
 
-1. What is the most recent fiscal year for which ICE detention statistics are available?
+1. What is the most recent fiscal year for which ICE detention statistics are available? 
 2. How many detention statistics files are there for fiscal year 2025?
-3. What do you think the numbers in the FY25 filenames represent (hint: look at the dates)?
-
+3. What do you think the numbers in the FY25 filenames represent (hint: look at the dates)? 
+cc.. to get out directory 
 **Write your answers here:**
 
-1. Most recent fiscal year: 
+1. Most recent fiscal year: 2025
 
-2. Number of FY25 files: 
+2. Number of FY25 files: 2
 
-3. What the numbers represent: 
+3. What the numbers represent: The years that detention statistics were gathered 
 
 (Check your answers against the solutions file when complete)
 
@@ -253,7 +253,7 @@ Using `ls` or a combination of `cd` and `ls`, explore the ICE detention statisti
 
 We're going to use these commands to create and modify files and directories.
 
-- `mkdir` creates a directory.
+- `mkdir`p creates a directory.
 - `touch` creates an empty file.
 - `mv` renames a file or directory or moves a file into a different directory.
 - `cp` copies a file or directory.
@@ -353,9 +353,9 @@ Method used (arrow keys or ctrl+r):
 
 Commands used: 
 
-1. 
+1. I used the ctlr+r and then I used rm to delete the files when the text apperared. 
 
-2. 
+2. To delete the directory I used the ctlr+r and then used rmd to appear the file. 
 
 ## Viewing and previewing files
 
@@ -425,11 +425,11 @@ Use the commands you've learned to examine the UMPD Incidents CSV file and answe
 
 **Write your answers here:**
 
-1. First incident type on 2/1/2025: 
+1. First incident type on 2/1/2025: Injured/Sick Person
 
-2. Total rows (excluding header): 
+2. Total rows (excluding header): 18352
 
-3. Most recent date in file: 
+3. Most recent date in file: 12/30/2020 
 
 ## Searching for files and their contents
 
@@ -481,25 +481,25 @@ The manual pages are dense and long, but you will learn so much by skimming or r
 
 Explore the FOIA logs and answer these questions:
 
-1. How would you find only FOIA logs for 2024 that are in the CSV file format?
-2. Count how many 2024 CSV FOIA log files there are.
+1. How would you find only FOIA logs for 2024 that are in the CSV file format? 
+2. Count how many 2024 CSV FOIA log files there are. 
 3. Use a different pattern to search the FOIA log CSV files for something of interest to you. What search term did you use and what did you find?
 
 **Bonus challenge**: Can you figure out which month in 2024 had the most FOIA requests by comparing the file sizes using `ls -l`?
 
 **Write your answers here:**
 
-1. Command to find 2024 CSV FOIA logs: 
+1. Command to find 2024 CSV FOIA logs: You can change the find comand and enter that exact year. For example find data -iname '*2024*.csv'
 
-2. Number of 2024 CSV files: 
+2. Number of 2024 CSV files: 3
 
-3. Your search term: 
+3. Your search term: grep -i 'attorney' data/ice-foia-logs/*.csv
 
-   What you found: 
+   What you found: I used the grep function to find all of the attorneys that requested files. What I found interesting was that the some of the same Attorneys requested multiple times like "Mejer, Andres" requested multiple times. 
 
 **Bonus answer:**
 
-Month with most requests: 
+Month with most requests: September 15, I used the function:  ls -l data/ice-foia-logs/*2024*. csv, and this was the date that apperead three times. 
 
 ### Try it together
 
@@ -535,9 +535,9 @@ Use a different pattern to search the FOIA log CSV files for something of intere
 
 **Write your answer here:**
 
-Search term used: 
+Search term used: detention
 
-What you found: 
+What you found: I found three dates in the foia logs that related to detention facilities, detainee records, and detention policies.
 
 ### Try it yourself
 
@@ -546,7 +546,7 @@ Now let's practice with csvkit tools. Work through these exercises and record yo
 1. Use `csvgrep` to find requests that match "Law" in the `Requester::Organization Name` column of `data/ice-foia-logs/2024-10_FOIA_Log.csv`.
 2. Use `csvcut` to display only that column and save this to `data/ice-foia-logs/2024_lawyer_requests.csv`.
 3. **Analysis questions**: 
-   - How many total lawyer/law firm requests were there?
+   - How many total lawyer/law firm requests were there? 
    - Can you identify any patterns in the organization names?
    - Which appears more frequently: "Law" or "Legal" in the organization names?
 
@@ -554,18 +554,18 @@ Now let's practice with csvkit tools. Work through these exercises and record yo
 
 **Write your answers here:**
 
-1. Command used for csvgrep: 
+1. Command used for csvgrep:  csvgrep -c "Requester::Organization Name" -r ".*[Ll]aw.*" data/ice-foia-logs/2024-10_FOIA_Log.csv
 
-2. Command used to save with csvcut: 
+2. Command used to save with csvcut: csvgrep -c "Requester::Organization Name" -r ".*[Ll]aw.*" data/ice-foia-logs/2024-10_FOIA_Log.csv | csvcut -c "Requester::Organization Name" > data/ice-foia-logs/2024_lawyer_requests.csv
 
 3. Analysis answers:
-   - Total lawyer/law firm requests: 
-   - Patterns observed: 
-   - More frequent ("Law" or "Legal"): 
+   - Total lawyer/law firm requests: 2356
+   - Patterns observed: There was a Law PLLC at the end firms which I found interesting  
+   - More frequent ("Law" or "Legal"): Law 
 
 **Bonus answer:**
-   - Number of unique names: 
-   - Comparison to total requests: 
+   - Number of unique names: 357
+   - Comparison to total requests: There are many law firms with some even having multiple requests so the request for the law firms are way more significant than the unique names. 
 
 ## Redirecting input and output
 
@@ -680,12 +680,12 @@ Bonus points: Use `uniq` and `csvsort` to get only unique lawyer/law firm names.
 
 Commands used:
 
-1. csvgrep command: 
+1. csvgrep command: csvgrep -c "Requester::Organization Name" -r ".*[Ll]aw.*" data/ice-foia-logs/2024-10_FOIA_Log.csv 
 
-2. csvcut and save command: 
+2. csvcut and save command:csvcut -c "Requester::Organization Name" > data/ice-foia-logs/2024_lawyer_requests.csv 
 
-3. Bonus - unique names command: 
+3. Bonus - unique names command: csvgrep -c 'Requester::Organization Name' -m 'Law' data/ice-foia-logs/2024-10_FOIA_Log.csv | csvcut -c 'Requester::Organization Name' | csvsort | uniq | wc -l
 
 Results:
-- Total requests from legal organizations: 
-- Number of unique legal organization names: 
+- Total requests from legal organizations: 4626
+- Number of unique legal organization names: 360
